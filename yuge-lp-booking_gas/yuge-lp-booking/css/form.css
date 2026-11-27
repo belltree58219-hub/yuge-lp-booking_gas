@@ -1,0 +1,127 @@
+/* ============================================================
+   form.css｜予約フォーム・確認・完了 専用スタイル（練習用）
+   ============================================================ */
+/* 共通のリセット・:root トークン・.btn-cta の基本形・hover・active は common.css（先に読み込む） */
+/* フォーム固有のリセット（fieldset・dl・dd） */
+dl,dd,fieldset{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+
+/* ----- ヘッダー・注意書き・フッター ----- */
+.bk-header{background:var(--brown-900);padding:10px 16px}
+.bk-header__in{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bk-header img{height:36px;width:auto}
+.bk-header a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:13px}
+.demo-banner{background:#FFF4D6;border-bottom:1px solid var(--gold);padding:10px 16px;font-size:13px;line-height:1.6}
+.demo-banner__in{max-width:640px;margin:0 auto}
+.bk-footer{margin-top:40px;padding:24px 16px;background:var(--brown-900);color:#fff;text-align:center;font-size:13px}
+.bk-footer p+p{margin-top:4px}
+
+/* ----- レイアウト ----- */
+.bk-main{max-width:640px;margin:0 auto;padding:24px 16px 16px}
+.bk-title{font-family:var(--serif);font-size:24px;line-height:1.5;font-weight:700;text-align:center}
+.bk-lead{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+
+/* ----- ステップ表示 ----- */
+.stepper{display:flex;gap:8px;margin:0 0 24px;counter-reset:step}
+.stepper li{flex:1;text-align:center;font-size:12px;color:var(--muted);counter-increment:step}
+.stepper li::before{content:counter(step);display:grid;place-content:center;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;background:#fff;border:2px solid var(--border);font-weight:700;font-size:13px}
+.stepper li[aria-current="step"]{color:var(--brown-900);font-weight:700}
+.stepper li[aria-current="step"]::before{background:var(--cta);border-color:var(--cta);color:#fff}
+.stepper li.is-done::before{background:var(--gold);border-color:var(--gold);color:var(--brown-900)}
+
+/* ----- フォーム ----- */
+.bk-form{margin-top:24px}   /* 予約フォーム上の余白（旧インラインstyle） */
+.field{margin-bottom:24px}
+.field>label,.field>legend{display:block;margin-bottom:8px;font-size:15px;font-weight:700}
+.req{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--brown-900);color:#fff;font-size:11px;font-weight:400;vertical-align:1px}
+.opt{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--cream-2);color:var(--muted);font-size:11px;font-weight:400;vertical-align:1px}
+.hint{margin-top:6px;font-size:13px;color:var(--muted)}
+.input,.select,.textarea{display:block;width:100%;height:48px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--brown-900);font:inherit;font-size:16px}
+.textarea{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
+.select{appearance:auto}
+.input:disabled,.select:disabled{background:#EFE8DD;color:var(--muted)}
+[aria-invalid="true"]{border-color:var(--danger)!important;background:#FFF5F4}
+.error{margin-top:6px;font-size:13px;font-weight:700;color:var(--danger)}
+.fixed-people{display:flex;align-items:center;min-height:48px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:#EFE8DD;font-size:16px}
+
+/* ラジオ・チェック */
+.choice{display:flex;gap:12px;align-items:flex-start;padding:14px;margin-bottom:10px;border:2px solid #E3D7C6;border-radius:var(--radius);background:#fff;cursor:pointer}
+.choice:has(input:checked){border-color:var(--cta);background:#F2F8F5}
+.choice:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.choice input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--cta)}
+.choice__body{display:grid;gap:2px}
+.choice__name{font-weight:700;font-size:16px}
+.choice__meta{font-size:13px;color:var(--muted)}
+.choice__top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.choice__camp{padding:1px 8px;border-radius:999px;background:var(--gold);color:var(--brown-900);font-size:11px;font-weight:700;line-height:1.7}
+.choice__was{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:6px}
+.choice__row{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.choice__old{font-size:13px;color:var(--muted)}
+.choice__old s{margin-left:2px;text-decoration-thickness:1.5px}
+.choice__amount{font-family:var(--serif);font-size:32px;font-weight:700;line-height:1.3;color:#8A1F24}
+.choice__amount small{font-size:18px;margin-right:1px}
+.choice__unit{font-size:13px;color:var(--muted)}
+.choice__off{padding:1px 10px;border-radius:999px;background:var(--gold);color:var(--brown-900);font-size:12px;font-weight:700}
+.choice__per{font-size:15px;font-weight:700}
+
+/* キャンペーン案内（フォーム上部） */
+.campaign-note{margin-top:16px;padding:14px 16px;border:1px solid var(--gold);border-radius:var(--radius);background:linear-gradient(135deg,#FFF9EA,var(--cream-2));text-align:center}
+.campaign-note__tag{display:inline-block;padding:1px 14px;border-radius:999px;background:var(--gold);color:var(--brown-900);font-size:12px;font-weight:700}
+.campaign-note__title{margin-top:6px;font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.4}
+.campaign-note__text{margin-top:4px;font-size:13px}
+.campaign-note__period{margin-top:2px;font-size:13px;font-weight:700;color:var(--muted)}
+.choice--plain{padding:12px 14px}
+.agree{display:flex;gap:12px;align-items:flex-start;font-size:14px;cursor:pointer}
+.agree input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--cta)}
+
+/* エラー一覧 */
+.error-summary{margin-bottom:24px;padding:16px;border:2px solid var(--danger);border-radius:var(--radius);background:#FFF5F4}
+.error-summary h2{font-size:15px;color:var(--danger);margin-bottom:8px}
+.error-summary li{font-size:14px}
+.error-summary a{color:var(--danger);font-weight:700}
+
+/* 料金ボックス */
+.sum-box{margin-bottom:24px;padding:16px;border-radius:var(--radius);background:var(--cream-2)}
+.sum-box__row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.sum-box__total{font-family:var(--serif);font-size:28px;font-weight:700;color:#8A1F24}
+.sum-box small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.sum-box .sum-box__inline{display:inline;margin:0}   /* 「キャンペーン価格・税込」を改行せず表示（旧インラインstyle） */
+.sum-box--mt{margin-top:24px}   /* 確認・完了ページ（旧インラインstyle） */
+.sum-box .sum-box__save{display:inline-block;padding:1px 10px;border-radius:999px;background:var(--gold);color:var(--brown-900);font-weight:700}
+
+/* ----- ボタン ----- */
+/* .btn-cta の基本形・hover・active は common.css。ここは button要素用の指定と無効時、.btn-sub */
+.actions{display:grid;gap:12px;justify-items:center;margin-top:8px}
+.actions--mt{margin-top:24px}   /* 完了ページ（旧インラインstyle） */
+.btn-cta,.btn-sub{font-family:inherit;line-height:inherit;cursor:pointer}
+.btn-cta{border:0}
+.btn-cta:disabled{background:#8FA69C;cursor:wait;transform:none;box-shadow:none}
+.btn-sub{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;height:48px;padding:0 24px;border:2px solid var(--cta);border-radius:999px;background:#fff;color:var(--cta);font-size:15px;font-weight:700;text-decoration:none;transition:.2s;-webkit-tap-highlight-color:transparent}
+/* マウスなどhover可能な端末のみ（スマホでタップ後にhover表示が残るのを防ぐ）。.btn-cta:hover は common.css 側で同じ条件に囲んでいる */
+@media (hover:hover) and (pointer:fine){
+  .btn-sub:hover{background:#F2F8F5}
+}
+
+/* ----- 確認・完了 ----- */
+.card{padding:8px 16px;border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+.card--mt{margin-top:24px}   /* 確認ページ（旧インラインstyle） */
+.list__row{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid #EFE6D8}
+.list__row:last-child{border-bottom:0}
+.list__row dt{font-size:13px;color:var(--muted)}
+.list__row dd{font-size:16px;font-weight:700;word-break:break-word;white-space:pre-wrap}
+.done-mark{display:grid;place-content:center;width:72px;height:72px;margin:0 auto 12px;border-radius:50%;background:var(--cta);color:#fff}
+.done-mark svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.res-no{margin:20px 0;padding:16px;border:2px dashed var(--gold);border-radius:var(--radius);background:#fff;text-align:center}
+.res-no small{display:block;font-size:13px;color:var(--muted)}
+.res-no strong{display:block;margin-top:4px;font-family:var(--serif);font-size:24px;letter-spacing:.06em;word-break:break-all}
+.notice{margin-top:20px;padding:12px 14px;border-radius:8px;background:#FFF4D6;font-size:13px}
+.demo-period-notice{margin:0 0 20px;border:1px solid var(--gold);line-height:1.7}
+
+@media (min-width:600px){
+  .bk-main{padding-top:40px}
+  .bk-title{font-size:28px}
+  .list__row{grid-template-columns:160px 1fr;gap:16px}
+}
+
+/* ----- スマホ・タブレット表示の調整 ----- */
+.bk-lead,.campaign-note__text,.list__row dd{text-wrap:balance}      /* 最後に1文字だけ残らないようにする */

@@ -1,0 +1,49 @@
+/* ============================================================
+   common.css｜全ページ共通（リセット・デザイントークン・共通ボタン）
+   読み込み順：common.css → style.css（index.html）／ form.css（予約フォーム3ページ）
+   ============================================================ */
+
+/* ========== デザイントークン ========== */
+:root{
+  --brown-900:#3B2A20;
+  --cream:#FBF3E6;
+  --cream-2:#F5E9D5;
+  --gold:#C9A24B;
+  --price-red:#C0272D;
+  --muted:#6F645C;
+  --cta:#2E5E4E;
+  --cta-hover:#24503F;
+  --line-green:#06C755;
+  --danger:#B3261E;
+  --border:#BFB1A3;
+  --radius:12px;
+  --shadow:0 2px 12px rgba(59,42,32,.08);
+  --serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+}
+
+/* ========== リセット・基本 ========== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--brown-900);font-family:var(--sans);font-size:15px;line-height:1.7}
+img{max-width:100%;display:block}
+h1,h2,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ========== 共通CTAボタン ========== */
+/* 各ページ固有の調整は style.css（gap・margin・折り返し対応）／ form.css（button要素用の指定・無効時）に記述 */
+.btn-cta{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;height:56px;padding:0 24px;border-radius:999px;background:var(--cta);color:#fff;font-size:17px;font-weight:700;text-decoration:none;transition:.2s;-webkit-tap-highlight-color:transparent}
+/* マウスなどhover可能な端末のみ：タップ後にhover表示が残る（スマホ）のを防ぐ */
+@media (hover:hover) and (pointer:fine){
+  .btn-cta:hover{background:var(--cta-hover);transform:translateY(-2px);box-shadow:0 6px 16px rgba(46,94,78,.35)}
+}
+.btn-cta:active{transform:scale(.98)}
+
+/* ========== 動きを減らす設定 ========== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  .btn-cta:hover,.btn-cta:active{transform:none}
+}
