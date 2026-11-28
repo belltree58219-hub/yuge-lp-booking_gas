@@ -14,6 +14,6 @@
        完了画面には進みません（保存できていないのに完了にしないための仕様です）。
    ============================================================ */
 window.YUGE_CONFIG = {
-  GAS_URL: "[https://script.google.com/macros/s/AKfycbzPnnKR4RKqeL_LqZptfi4z18F7KkHKUtQnJkRR-b99LnGlpI2RUG6MqU3M9SBdIu-Z3w/exec](https://script.google.com/macros/s/AKfycbzPnnKR4RKqeL_LqZptfi4z18F7KkHKUtQnJkRR-b99LnGlpI2RUG6MqU3M9SBdIu-Z3w/exec)",          // ← ここに GAS のウェブアプリURL（…/exec）を貼り付ける
+  GAS_URL: "https://script.google.com/macros/s/AKfycbzPnnKR4RKqeL_LqZptfi4z18F7KkHKUtQnJkRR-b99LnGlpI2RUG6MqU3M9SBdIu-Z3w/exec",          // ← ここに GAS のウェブアプリURL（…/exec）を貼り付ける
   TIMEOUT_MS: 20000     // 送信の待ち時間（ミリ秒）。GASは初回に数秒かかることがあります
 };
